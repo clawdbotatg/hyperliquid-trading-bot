@@ -1,0 +1,42 @@
+hyperliquid:
+  wallet_address: "${HYPERLIQUID_WALLET_ADDRESS}"
+  private_key: "${HYPERLIQUID_PRIVATE_KEY}"
+  testnet: true  # Set false for mainnet
+
+risk:
+  daily_loss_limit_usd: 1000
+  max_position_size_usd: 5000
+  max_leverage: 5
+  max_drawdown_pct: 10
+  max_open_positions: 10
+
+strategies:
+  cross_exchange_arb:
+    enabled: false
+    min_spread_bps: 15
+    max_position_usd: 2000
+    symbols: ["BTC", "ETH"]
+  funding_rate_arb:
+    enabled: true
+    min_rate_threshold: 0.0001
+    max_position_usd: 3000
+    symbols: ["BTC", "ETH", "SOL", "ARB"]
+  microstructure_alpha:
+    enabled: false
+    imbalance_threshold: 0.7
+    max_position_usd: 1000
+    symbols: ["BTC", "ETH"]
+  liquidation_cascade:
+    enabled: false
+    cascade_threshold_usd: 1000000
+    max_position_usd: 2000
+    symbols: ["BTC", "ETH"]
+
+data:
+  tick_retention_redis_hours: 24
+  historical_retention_days: 90
+
+dashboard:
+  enabled: true
+  host: "${DASHBOARD_HOST:-0.0.0.0}"
+  port: "${DASHBOARD_PORT:-8000}"
